@@ -97,5 +97,78 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2415493-ian-bistro",
+    "name": "Ian Bistro",
+    "location": "Mahallah Salahuddin, Block F",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2415493-ian-1",
+        "name": "Nasi Tomato",
+        "description": "Nasi tomato with Ayam Masak Merah",
+        "price": 7.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2415493-ian-2",
+        "name": "Mee Goreng",
+        "description": "Fried noodles with vegetables",
+        "price": 6,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2415493-ian-3",
+        "name": "Milk Tea",
+        "description": "Cold thai milk tea",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415493-ian-4",
+        "name": "Nasi Lemak Ayam Goreng",
+        "description": "Fragrant coconut rice with crispy fried chicken",
+        "price": 8.0,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2415493-ian-5",
+        "name": "Kuey Teow Goreng",
+        "description": "Stir-fried flat rice noodles with egg",
+        "price": 6.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2415493-ian-6",
+        "name": "Teh O Ais",
+        "description": "Iced sweet black tea",
+        "price": 1.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415493-ian-7",
+        "name": "Sirap Bandung",
+        "description": "Rose syrup drink with milk",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415493-ian-8",
+        "name": "Maggi Goreng Mamak",
+        "description": "Spicy stir-fried instant noodles",
+        "price": 5.5,
+        "category": "Noodles",
+        "available": true
+      }
+    ]
   }
 ]
