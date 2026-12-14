@@ -99,6 +99,79 @@
     ]
   },
   {
+    "id": "2415143-republic-ayam-gepuk",
+    "name": "Republic of Ayam Gepuk",
+    "location": "Mahallah Salahuddin, Ground Floor",
+    "openHours": "10:30 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2415143-m1",
+        "name": "Set A - Ayam Gepuk",
+        "description": "White rice with fried chicken serves with sambal gepuk, cashew sambal and raw cabbage",
+        "price": 8,
+        "category": "Food",
+        "available": true
+      },
+      {
+        "id": "2415143-m2",
+        "name": "Set B - Ayam Gepuk",
+        "description": "White rice with fried chicken serves with sambal gepuk, cashew sambal, fried cabbage and tempe",
+        "price": 12,
+        "category": "Food",
+        "available": true
+      },
+      {
+        "id": "2415143-m3",
+        "name": "Teh O ais",
+        "description": "Tea with ice",
+        "price": 1.50,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415143-m4",
+        "name": "Teh O Ais Limau",
+        "description": "Tea with ice and lime",
+        "price": 2,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415143-m5",
+        "name": "Sirap ais",
+        "description": "Rose-flavoured water and ice",
+        "price": 1.50,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415143-m6",
+        "name": "Bayam goreng",
+        "description": "Fried spinach",
+        "price": 3,
+        "category": "Add On",
+        "available": true
+      },
+      {
+        "id": "2415143-m7",
+        "name": "Kobis goreng",
+        "description": "A crispy, sweet and savoury stir fried cabbage",
+        "price": 3,
+        "category": "Add On",
+        "available": true
+      },
+      {
+        "id": "2415143-m8",
+        "name": "Ayam Goreng",
+        "description": "A crispy, freshly fried chicken",
+        "price": 6,
+        "category": "Add On",
+        "available": true
+      }
+    ]
+  },
+  {
     "id": "2415493-ian-bistro",
     "name": "Ian Bistro",
     "location": "Mahallah Salahuddin, Block F",
