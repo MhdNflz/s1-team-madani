@@ -8,9 +8,9 @@ service cloud.firestore {
     // only admins can create, update or delete vendor and menu data.
 
     function isAdmin() {
-      return request.auth != null
-        && request.auth.token.admin == true;
-    }
+  return request.auth != null
+    && request.auth.token.get('admin', false) == true;
+}
 
     match /vendors/{vendorId} {
       allow read: if request.auth != null;
