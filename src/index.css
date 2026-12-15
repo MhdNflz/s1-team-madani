@@ -357,3 +357,18 @@ a.card:hover {
   outline: 3px solid var(--green-light);
   outline-offset: 3px;
 }
+
+/* Favourites - 2415143 */
+.menu-card { position: relative; }
+.fav-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: gray;
+  line-height: 1;
+}
+.fav-btn.active { color: gold; }

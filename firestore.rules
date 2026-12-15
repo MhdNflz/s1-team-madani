@@ -22,6 +22,15 @@ service cloud.firestore {
       }
     }
 
+    // 2415143 - favourites
+    // Users can only read, add, update, and remove their own favourite items.
+    match /users/{userId}/favourites/{itemId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.itemId is string
+        && request.resource.data.itemId == itemId;
+    }
+
     // Deny access to all other collections.
     match /{document=**} {
       allow read, write: if false;
