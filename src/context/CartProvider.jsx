@@ -7,6 +7,15 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage('campuseats-cart', [])
   const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
+  //favourites feature
+  const [favourite, setFavourite] = useLocalStorage('campuseats-fav', [])
+  
+  const toggleFav = (itemId) => {
+    setFavourite((prev) =>
+      prev.includes(itemId) ? prev.filter((x) => x !== itemId) : [...prev,itemId]
+    )
+  }
+
   function addToCart(item) {
     setCart((prev) => {
       const existing = prev.find((line) => line.item.id === item.id)
@@ -45,6 +54,6 @@ export function CartProvider({ children }) {
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
-  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, placeOrder }
+  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, placeOrder ,favourite, toggleFav,}
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
