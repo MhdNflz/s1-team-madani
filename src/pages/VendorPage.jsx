@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { useVendors } from "../hooks/useVendors.js";
 import MenuList from "../components/MenuList.jsx";
 import CategoryFilter from "../features/category-filter/CategoryFilter.jsx";
+import VendorReviews from "../features/ratings/VendorReviews.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
 
 // VendorPage manages the selected category for each vendor.
@@ -52,6 +53,8 @@ function VendorPage() {
       />
 
       <MenuList items={filteredItems} />
+
+      <VendorReviews vendor={vendor} />
     </section>
   );
 }
