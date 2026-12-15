@@ -243,5 +243,86 @@
         "available": true
       }
     ]
-  }
+  },
+  {
+  "id": "2411467-nyetz",
+  "name": "Nyetz",
+  "location": "Mahallah Ali",
+  "openHours": "08:00 - 22:00",
+  "isOpen": true,
+  "menu": [
+    {
+      "id": "2411467-nyetz-1",
+      "name": "Nasi Dagang",
+      "description": "Steamed coconut-fenugreek rice with gulai ikan tongkol and pickled vegetables",
+      "price": 8.0,
+      "category": "Rice",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-2",
+      "name": "Nasi Kerabu Ayam Percik",
+      "description": "Blue butterfly-pea rice served with fresh ulam, kerisik, and grilled spiced chicken",
+      "price": 9.5,
+      "category": "Rice",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-3",
+      "name": "Nasi Lemak Ikan Tongkol",
+      "description": "Fragrant coconut rice with spicy tuna sambal, boiled egg, peanuts, and anchovies",
+      "price": 7.5,
+      "category": "Rice",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-4",
+      "name": "Laksam Kelantan",
+      "description": "Rolled flat rice noodles in rich creamy fish gravy topped with fresh herbs",
+      "price": 6.5,
+      "category": "Noodles",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-5",
+      "name": "Mee Goreng Mamak",
+      "description": "Wok-fried yellow noodles with tofu, egg, vegetables, and savory-spicy sauce",
+      "price": 6.0,
+      "category": "Noodles",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-6",
+      "name": "Keropok Lekor Crispy (8 pcs)",
+      "description": "Crunchy East Coast fish crackers served with sweet chili dipping sauce",
+      "price": 4.5,
+      "category": "Snacks",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-7",
+      "name": "Karipap Kentang (3 pcs)",
+      "description": "Flaky golden pastry puffs filled with spiced curried potatoes",
+      "price": 3.5,
+      "category": "Snacks",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-8",
+      "name": "Teh Tarik Kaw",
+      "description": "Frothy pulled Malaysian milk tea brewed rich and smooth",
+      "price": 3.0,
+      "category": "Drinks",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-9",
+      "name": "Sirap Bandung Cincau",
+      "description": "Chilled rose-syrup milk drink topped with diced grass jelly",
+      "price": 3.5,
+      "category": "Drinks",
+      "available": true
+    }
+  ]
+}
 ]
