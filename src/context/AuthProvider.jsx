@@ -8,8 +8,9 @@ import {
   onAuthStateChanged,
   updateProfile,
 } from 'firebase/auth'
-import { auth } from '../firebase.js'
+import { auth, db } from '../firebase.js'
 import { AuthContext } from './auth-context.js'
+import {  doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
 
 // AuthProvider keeps the signed-in user in state and shares it, like CartProvider does for the cart.
 export function AuthProvider({ children }) {
@@ -29,15 +30,32 @@ export function AuthProvider({ children }) {
   async function register(name, email, password) {
     const credential = await createUserWithEmailAndPassword(auth, email, password)
     await updateProfile(credential.user, { displayName: name })
-    setUser({ ...credential.user, displayName: name }) // show the name straight away
+    await setDoc(doc(db, 'users', credential.user.uid), {
+      name,
+      email: credential.user.email,
+      role: 'customer',
+      createdAt: serverTimestamp(),
+    })
+      setUser({ ...credential.user, displayName: name }) // show the name straight away
   }
 
   function login(email, password) {
     return signInWithEmailAndPassword(auth, email, password)
   }
 
-  function loginWithGoogle() {
-    return signInWithPopup(auth, new GoogleAuthProvider())
+  async function loginWithGoogle() {
+    const credential = await signInWithPopup(auth, new GoogleAuthProvider())
+    const userRef = doc(db, 'users', credential.user.uid)
+    const snap = await getDoc(userRef)
+    if (!snap.exists()) {
+      await setDoc(userRef, {
+        name: credential.user.displayName ?? '',
+        email: credential.user.email,
+        role: 'customer',
+        createdAt: serverTimestamp(),
+      })
+    }
+    return credential
   }
 
   function logout() {
