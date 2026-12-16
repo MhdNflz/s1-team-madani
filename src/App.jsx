@@ -10,6 +10,8 @@ import OrdersPage from './pages/OrdersPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import Favourites from './features/favourites/Favourites.jsx'
+import ReviewsPage from './features/ratings/ReviewsPage.jsx'
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
               <Route path="register" element={<RegisterPage />} />
               {/* Everything inside ProtectedRoute needs a signed-in user */}
               <Route element={<ProtectedRoute />}>
+                <Route path="favourites" element={<Favourites />}/>
+                <Route path="reviews" element={<ReviewsPage />} />
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
               </Route>

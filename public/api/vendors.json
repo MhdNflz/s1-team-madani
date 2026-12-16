@@ -99,6 +99,79 @@
     ]
   },
   {
+    "id": "2415143-republic-ayam-gepuk",
+    "name": "Republic of Ayam Gepuk",
+    "location": "Mahallah Salahuddin, Ground Floor",
+    "openHours": "10:30 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2415143-m1",
+        "name": "Set A - Ayam Gepuk",
+        "description": "White rice with fried chicken serves with sambal gepuk, cashew sambal and raw cabbage",
+        "price": 8,
+        "category": "Food",
+        "available": true
+      },
+      {
+        "id": "2415143-m2",
+        "name": "Set B - Ayam Gepuk",
+        "description": "White rice with fried chicken serves with sambal gepuk, cashew sambal, fried cabbage and tempe",
+        "price": 12,
+        "category": "Food",
+        "available": true
+      },
+      {
+        "id": "2415143-m3",
+        "name": "Teh O ais",
+        "description": "Tea with ice",
+        "price": 1.50,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415143-m4",
+        "name": "Teh O Ais Limau",
+        "description": "Tea with ice and lime",
+        "price": 2,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415143-m5",
+        "name": "Sirap ais",
+        "description": "Rose-flavoured water and ice",
+        "price": 1.50,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415143-m6",
+        "name": "Bayam goreng",
+        "description": "Fried spinach",
+        "price": 3,
+        "category": "Add On",
+        "available": true
+      },
+      {
+        "id": "2415143-m7",
+        "name": "Kobis goreng",
+        "description": "A crispy, sweet and savoury stir fried cabbage",
+        "price": 3,
+        "category": "Add On",
+        "available": true
+      },
+      {
+        "id": "2415143-m8",
+        "name": "Ayam Goreng",
+        "description": "A crispy, freshly fried chicken",
+        "price": 6,
+        "category": "Add On",
+        "available": true
+      }
+    ]
+  },
+  {
     "id": "2415493-ian-bistro",
     "name": "Ian Bistro",
     "location": "Mahallah Salahuddin, Block F",
@@ -167,6 +240,160 @@
         "description": "Spicy stir-fried instant noodles",
         "price": 5.5,
         "category": "Noodles",
+        "available": true
+      }
+    ]
+  },
+  {
+  "id": "2411467-nyetz",
+  "name": "Nyetz",
+  "location": "Mahallah Ali",
+  "openHours": "08:00 - 22:00",
+  "isOpen": true,
+  "menu": [
+    {
+      "id": "2411467-nyetz-1",
+      "name": "Nasi Dagang",
+      "description": "Steamed coconut-fenugreek rice with gulai ikan tongkol and pickled vegetables",
+      "price": 8.0,
+      "category": "Rice",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-2",
+      "name": "Nasi Kerabu Ayam Percik",
+      "description": "Blue butterfly-pea rice served with fresh ulam, kerisik, and grilled spiced chicken",
+      "price": 9.5,
+      "category": "Rice",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-3",
+      "name": "Nasi Lemak Ikan Tongkol",
+      "description": "Fragrant coconut rice with spicy tuna sambal, boiled egg, peanuts, and anchovies",
+      "price": 7.5,
+      "category": "Rice",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-4",
+      "name": "Laksam Kelantan",
+      "description": "Rolled flat rice noodles in rich creamy fish gravy topped with fresh herbs",
+      "price": 6.5,
+      "category": "Noodles",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-5",
+      "name": "Mee Goreng Mamak",
+      "description": "Wok-fried yellow noodles with tofu, egg, vegetables, and savory-spicy sauce",
+      "price": 6.0,
+      "category": "Noodles",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-6",
+      "name": "Keropok Lekor Crispy (8 pcs)",
+      "description": "Crunchy East Coast fish crackers served with sweet chili dipping sauce",
+      "price": 4.5,
+      "category": "Snacks",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-7",
+      "name": "Karipap Kentang (3 pcs)",
+      "description": "Flaky golden pastry puffs filled with spiced curried potatoes",
+      "price": 3.5,
+      "category": "Snacks",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-8",
+      "name": "Teh Tarik Kaw",
+      "description": "Frothy pulled Malaysian milk tea brewed rich and smooth",
+      "price": 3.0,
+      "category": "Drinks",
+      "available": true
+    },
+    {
+      "id": "2411467-nyetz-9",
+      "name": "Sirap Bandung Cincau",
+      "description": "Chilled rose-syrup milk drink topped with diced grass jelly",
+      "price": 3.5,
+      "category": "Drinks",
+      "available": true
+    }
+  ]
+},
+  {
+    "id": "2412093-warung-farish",
+    "name": "Warung Farish",
+    "location": "Mahallah Zubair, Ground Floor",
+    "openHours": "8:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2412093-wf-1",
+        "name": "Nasi Kukus Ayam Berempah",
+        "description": "Steamed fragrant rice with spiced fried chicken, gulai gravy, and sambal belacan",
+        "price": 8.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2412093-wf-2",
+        "name": "Nasi Goreng Kampung",
+        "description": "Wok-fried village-style rice with anchovies, kangkung, bird's eye chili, and fried egg",
+        "price": 7,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2412093-wf-3",
+        "name": "Char Kuey Teow Basah",
+        "description": "Smoky stir-fried flat rice noodles with prawns, cockles, bean sprouts, and chives",
+        "price": 7.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2412093-wf-4",
+        "name": "Mee Kari Nyonya",
+        "description": "Yellow noodles in rich spiced coconut curry broth with chicken, tofu puffs, and egg",
+        "price": 8,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2412093-wf-5",
+        "name": "Pisang Goreng Cheese",
+        "description": "Crispy golden banana fritters drizzled with condensed milk and grated cheddar",
+        "price": 5,
+        "category": "Snacks",
+        "available": true
+      },
+      {
+        "id": "2412093-wf-6",
+        "name": "Sata & Otak-Otak Combo",
+        "description": "Grilled spiced fish parcels wrapped in banana leaves (4 pcs)",
+        "price": 5.5,
+        "category": "Snacks",
+        "available": true
+      },
+      {
+        "id": "2412093-wf-7",
+        "name": "Kopi Ais Kaw",
+        "description": "Bold traditional Hainanese iced coffee with sweetened creamer",
+        "price": 3,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2412093-wf-8",
+        "name": "Limau Asam Boi Ais",
+        "description": "Chilled calamansi lime juice with salted plum",
+        "price": 2.5,
+        "category": "Drinks",
         "available": true
       }
     ]
