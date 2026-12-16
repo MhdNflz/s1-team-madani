@@ -39,14 +39,15 @@ export function CartProvider({ children }) {
   }
 
   function placeOrder(details) {
+    const safeCart = Array.isArray(cart) ? cart : []
     const order = {
       id: `ord-${Date.now()}`,
       createdAt: new Date().toISOString(),
       ...details,
-      lines: cart,
-      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
+      lines: safeCart,
+      total: safeCart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
     }
-    setOrders((prev) => [order, ...prev])
+    setOrders((prev) => [order, ...(Array.isArray(prev) ? prev : [])])
     setCart([])
     return order
   }
