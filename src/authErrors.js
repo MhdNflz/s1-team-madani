@@ -9,6 +9,7 @@ const MESSAGES = {
   'auth/too-many-requests': 'Too many attempts. Wait a minute and try again.',
   'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
+  'permission-denied': 'Permission denied by Firestore rules. Check deployed rules.',
 }
 
 export function authErrorMessage(error) {

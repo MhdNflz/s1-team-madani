@@ -3,14 +3,20 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
     // 2415493 - category filter
     // authenticated users can read vendor and menu data.
     // only admins can create, update or delete vendor and menu data.
-
     function isAdmin() {
-  return request.auth != null
-    && request.auth.token.get('admin', false) == true;
-}
+      return request.auth != null
+        && (
+          request.auth.token.get('admin', false) == true
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        );
+    }
 
     match /vendors/{vendorId} {
       allow read: if request.auth != null;
@@ -22,13 +28,59 @@ service cloud.firestore {
       }
     }
 
-    // 2415143 - favourites
-    // Users can only read, add, update, and remove their own favourite items.
-    match /users/{userId}/favourites/{itemId} {
-      allow read, delete: if isOwner(userId);
-      allow create, update: if isOwner(userId)
-        && request.resource.data.itemId is string
-        && request.resource.data.itemId == itemId;
+    // User profile documents created on sign-up / sign-in.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.role == 'customer';
+
+      // 2415143 - favourites
+      // Users can only read, add, update, and remove their own favourite items.
+      match /favourites/{itemId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.itemId is string
+          && request.resource.data.itemId == itemId;
+      }
+    }
+
+    // ── Feature: Ratings and Reviews · owner 2412093 ──
+    // Signed-in users can read reviews and create their own (rating 1-5, comment 3-300 chars).
+    // Authors can update or delete only their own review; vendors/admins can add a vendorReply.
+    match /reviews/{reviewId} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.vendorId is string
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 3
+        && request.resource.data.comment.size() <= 300;
+
+      allow update: if request.auth != null
+        && (
+          (resource.data.studentUid == request.auth.uid
+            && request.resource.data.studentUid == resource.data.studentUid
+            && request.resource.data.vendorId == resource.data.vendorId
+            && request.resource.data.rating is number
+            && request.resource.data.rating >= 1
+            && request.resource.data.rating <= 5
+            && request.resource.data.comment is string
+            && request.resource.data.comment.size() >= 3
+            && request.resource.data.comment.size() <= 300)
+          ||
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['vendor', 'admin']
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vendorReply', 'repliedAt'])
+            && request.resource.data.vendorReply is string
+            && request.resource.data.vendorReply.size() <= 300)
+        );
+
+      allow delete: if request.auth != null
+        && (resource.data.studentUid == request.auth.uid || isAdmin());
     }
 
     // 2411467 - order notes per item
