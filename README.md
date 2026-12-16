@@ -7,3 +7,4 @@ Live: [https://s1-team-madani.web.app](https://s1-team-madani.web.app)
 | 2415143 | Setup lead | Republic of Ayam Gepuk | Favourites | feature-favourites | src/features/favourites |
 | 2415493 | Member | Ian Bistro | Filter | feature-filter | src/features/filter |
 | 2411467 | Member | Nyetz | Order note | feature-notes | src/features/notes |
+| 2412093 | Member | Warung Farish | Ratings & Reviews | feature-ratings | src/features/ratings |
