@@ -22,9 +22,14 @@ function OrdersPage() {
             <p className="cart-name">
               Pickup {order.pickupTime} · Mahallah {order.mahallah}
             </p>
-            <p className="muted">
-              {order.lines.map((l) => `${l.qty}× ${l.item.name}`).join(', ')}
-            </p>
+            <ul className="order-items">
+              {order.lines.map((l) => (
+                <li key={l.id ?? `${l.item.id}-${l.note ?? ''}`}>
+                  <span>{l.qty}× {l.item.name}</span>
+                  {l.note && <span className="order-note"> — Note: {l.note}</span>}
+                </li>
+              ))}
+            </ul>
             <p className="price">RM {order.total.toFixed(2)}</p>
           </li>
         ))}

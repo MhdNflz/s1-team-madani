@@ -373,6 +373,38 @@ a.card:hover {
 }
 .fav-btn.active { color: gold; }
 
+/* Order Notes Per Item - 2411467 */
+.note-input,
+.cart-note-input {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.note-input {
+  margin-bottom: 0.5rem;
+}
+
+.cart-note-input {
+  margin-top: 0.35rem;
+}
+
+.order-items {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.order-note {
+  color: var(--text);
+  font-style: italic;
 /* Ratings & Reviews - 2412093 */
 .ratings-section {
   margin-top: 2rem;

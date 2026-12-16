@@ -4,7 +4,7 @@ import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
 
 function CartPage() {
-  const { cart, total, changeQty, removeFromCart, placeOrder } = useCart()
+  const { cart, total, changeQty, removeFromCart, updateNote, placeOrder } = useCart()
   const navigate = useNavigate()
 
   function handlePlaceOrder(details) {
@@ -28,7 +28,13 @@ function CartPage() {
         <div className="card">
           <ul className="cart-list">
             {cart.map((line) => (
-              <CartItem key={line.item.id} line={line} onChangeQty={changeQty} onRemove={removeFromCart} />
+              <CartItem
+                key={line.id ?? line.item.id}
+                line={line}
+                onChangeQty={changeQty}
+                onRemove={removeFromCart}
+                onUpdateNote={updateNote}
+              />
             ))}
           </ul>
           <p className="cart-total">Total: RM {total.toFixed(2)}</p>
