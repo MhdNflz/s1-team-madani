@@ -3,14 +3,20 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
     // 2415493 - category filter
     // authenticated users can read vendor and menu data.
     // only admins can create, update or delete vendor and menu data.
-
     function isAdmin() {
-  return request.auth != null
-    && request.auth.token.get('admin', false) == true;
-}
+      return request.auth != null
+        && (
+          request.auth.token.get('admin', false) == true
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        );
+    }
 
     match /vendors/{vendorId} {
       allow read: if request.auth != null;
@@ -22,13 +28,20 @@ service cloud.firestore {
       }
     }
 
-    // 2415143 - favourites
-    // Users can only read, add, update, and remove their own favourite items.
-    match /users/{userId}/favourites/{itemId} {
-      allow read, delete: if isOwner(userId);
-      allow create, update: if isOwner(userId)
-        && request.resource.data.itemId is string
-        && request.resource.data.itemId == itemId;
+    // User profile documents created on sign-up / sign-in.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.role == 'customer';
+
+      // 2415143 - favourites
+      // Users can only read, add, update, and remove their own favourite items.
+      match /favourites/{itemId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.itemId is string
+          && request.resource.data.itemId == itemId;
+      }
     }
 
     // Deny access to all other collections.
