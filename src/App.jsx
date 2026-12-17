@@ -12,6 +12,8 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import Favourites from './features/favourites/Favourites.jsx'
 import ReviewsPage from './features/ratings/ReviewsPage.jsx'
+import GroupOrdersPage from './features/group-orders/GroupOrdersPage.jsx'
+import GroupOrderPage from './features/group-orders/GroupOrderPage.jsx'
 
 function App() {
   return (
@@ -28,6 +30,8 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="favourites" element={<Favourites />}/>
                 <Route path="reviews" element={<ReviewsPage />} />
+                <Route path="group-orders" element={<GroupOrdersPage />} />
+                <Route path="group-orders/:code" element={<GroupOrderPage />} />
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
               </Route>

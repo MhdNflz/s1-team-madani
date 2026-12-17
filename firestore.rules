@@ -109,6 +109,76 @@ service cloud.firestore {
         && resource.data.status == 'Received';
     }
 
+    // ── Group orders · owner 2413257 ──
+    match /groupOrders/{code} {
+      function isMember() {
+        return request.auth != null && request.auth.uid in resource.data.members;
+      }
+
+      function joinsAsSelf() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberNames'])
+          && request.resource.data.members.toSet() == resource.data.members.toSet().union([request.auth.uid].toSet())
+          && request.resource.data.members.size() <= 30
+          && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([request.auth.uid])
+          && request.resource.data.memberNames[request.auth.uid] is string;
+      }
+
+      function hostPlacesOrder() {
+        return resource.data.hostUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'pickupTime', 'placedAt'])
+          && request.resource.data.status == 'placed'
+          && request.resource.data.pickupTime is string
+          && request.resource.data.placedAt == request.time;
+      }
+
+      allow read: if isMember();
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['title', 'vendorId', 'vendorName', 'hostUid', 'members', 'memberNames', 'status', 'createdAt'])
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.memberNames.keys().hasOnly([request.auth.uid])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 60
+        && request.resource.data.vendorId is string
+        && request.resource.data.vendorName is string
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if request.auth != null
+        && resource.data.status == 'open'
+        && (joinsAsSelf() || hostPlacesOrder());
+
+      match /items/{lineId} {
+        function groupOrder() {
+          return get(/databases/$(database)/documents/groupOrders/$(code)).data;
+        }
+
+        function isGroupMember() {
+          return request.auth != null && request.auth.uid in groupOrder().members;
+        }
+
+        allow read: if isGroupMember();
+
+        allow create, update: if isGroupMember()
+          && groupOrder().status == 'open'
+          && request.resource.data.keys().hasOnly(['uid', 'itemId', 'name', 'price', 'qty'])
+          && request.resource.data.uid == request.auth.uid
+          && lineId == request.auth.uid + '_' + request.resource.data.itemId
+          && request.resource.data.name is string
+          && request.resource.data.price is number
+          && request.resource.data.price >= 0
+          && request.resource.data.qty is int
+          && request.resource.data.qty >= 1
+          && request.resource.data.qty <= 20;
+
+        allow delete: if isGroupMember()
+          && groupOrder().status == 'open'
+          && resource.data.uid == request.auth.uid;
+      }
+    }
+
     // Deny access to all other collections.
     match /{document=**} {
       allow read, write: if false;
