@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function RegisterPage() {
   const { register } = useAuth()
@@ -11,6 +12,8 @@ function RegisterPage() {
   const [values, setValues] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+
+  const online = useOnlineStatus()
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -46,7 +49,9 @@ function RegisterPage() {
         <label htmlFor="password">Password (at least 6 characters)</label>
         <input id="password" name="password" type="password" autoComplete="new-password" value={values.password} onChange={handleChange} required />
         {error && <p className="field-error" role="alert">{error}</p>}
-        <button type="submit" className="btn" disabled={busy}>{busy ? 'Creating…' : 'Register'}</button>
+        <button type="submit" className="btn" disabled={busy || !online}>{busy ? 'Creating…' : 'Register'}
+        </button>
+        {!online && <p className="muted">You need a connection to log in.</p>}
         <p className="muted">Already registered? <Link to="/login" state={location.state}>Log in</Link></p>
       </form>
     </section>

@@ -405,6 +405,7 @@ a.card:hover {
 .order-note {
   color: var(--text);
   font-style: italic;
+}
 /* Ratings & Reviews - 2412093 */
 .ratings-section {
   margin-top: 2rem;
@@ -576,4 +577,18 @@ a.card:hover {
   .ratings-meta {
     align-items: flex-start;
   }
+}
+
+.offline-banner { 
+  margin: 0; padding: 0.6rem 1.5rem; background: #fff7e0;
+  color: #5c4300; border-bottom: 1px solid #e0a800; font-size: 0.9rem; 
+}
+
+.pending-note { 
+  margin: 0.4rem 0 0; padding: 0.3rem 0.6rem; border-radius: 8px;
+  background: #fff7e0; color: #5c4300; font-size: 0.85rem; font-weight: 600; 
+}
+
+.cache-note { 
+  margin: 0.25rem 0 0.75rem; color: #5c4300; font-size: 0.85rem; 
 }
