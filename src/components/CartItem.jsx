@@ -1,5 +1,7 @@
 // One row in the cart. It shows data and reports button clicks upward; it owns no state.
-function CartItem({ line, onChangeQty, onRemove, onUpdateNote }) {
+import { NotePresetChips } from '../features/order-notes/OrderNotePerItem.jsx'
+
+function CartItem({ line, onChangeQty, onRemove, onUpdateNote, notePresets = [] }) {
   const { item, qty } = line
   const lineId = line.id ?? item.id
   const note = line.note ?? ''
@@ -17,6 +19,11 @@ function CartItem({ line, onChangeQty, onRemove, onUpdateNote }) {
           value={note}
           onChange={(e) => onUpdateNote?.(lineId, e.target.value)}
           maxLength={120}
+        />
+        <NotePresetChips
+          presets={notePresets}
+          value={note}
+          onChange={(next) => onUpdateNote?.(lineId, next)}
         />
       </div>
       <div className="qty">

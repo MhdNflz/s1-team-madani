@@ -19,4 +19,6 @@ Live: [https://s1-team-madani.web.app](https://s1-team-madani.web.app)
 | /__/auth/ (Google sign-in) | Denylist | Network only | Setup lead |
 | Menu photos | menu-images | CacheFirst | Setup lead |
 | Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
+| Order note presets | order-notes-data | StaleWhileRevalidate | 2411467 |
+| Orders & cart notes screen | Firestore cache | Saved copy, orders & notes queued | 2411467 |
 <!-- Each member adds 2 rows: their route, and their screen. -->

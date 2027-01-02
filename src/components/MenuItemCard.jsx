@@ -1,8 +1,9 @@
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
 import { useState } from "react"
 import { useCart } from "../hooks/useCart"
+import { NotePresetChips } from "../features/order-notes/OrderNotePerItem.jsx"
 
-function MenuItemCard({ item, onAdd }) {
+function MenuItemCard({ item, onAdd, notePresets = [] }) {
   const [note, setNote] = useState("")
   const {favourite = [], toggleFav } = useCart()
   const isFav = favourite.includes(item.id)
@@ -31,15 +32,18 @@ function MenuItemCard({ item, onAdd }) {
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
       {item.available && (
-        <input
-          type="text"
-          className="note-input"
-          placeholder="Add note (e.g. no spicy)"
-          aria-label={`Order note for ${item.name}`}
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          maxLength={120}
-        />
+        <>
+          <input
+            type="text"
+            className="note-input"
+            placeholder="Add note (e.g. no spicy)"
+            aria-label={`Order note for ${item.name}`}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            maxLength={120}
+          />
+          <NotePresetChips presets={notePresets} value={note} onChange={setNote} />
+        </>
       )}
       <button className="btn" disabled={!item.available} onClick={handleAdd}>
         {item.available ? 'Add to cart' : 'Sold out'}

@@ -47,7 +47,12 @@ export default defineConfig({
 
           // ── Feature: <group-orders> · owner <2413257> ──
 
-          // ── Feature: <order-notes> · owner <2411467> ──
+          // ── Feature: order-notes · owner 2411467 ──
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/order-notes.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'order-notes-data' },
+          },
 
           // ── Feature: <ratings> · owner <2412093> ──
 

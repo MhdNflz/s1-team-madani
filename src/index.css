@@ -406,6 +406,38 @@ a.card:hover {
   color: var(--text);
   font-style: italic;
 }
+
+.note-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.note-chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 999px;
+  background: var(--surface, #ffffff);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.note-chip:hover {
+  border-color: var(--green);
+}
+
+.note-chip.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.order-list .pending-note {
+  display: inline-block;
+}
 /* Ratings & Reviews - 2412093 */
 .ratings-section {
   margin-top: 2rem;

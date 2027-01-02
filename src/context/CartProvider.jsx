@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { CartContext } from './cart-context.js'
+import { useAuth } from '../hooks/useAuth.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import { addCartLine } from '../features/order-notes/OrderNotePerItem.jsx'
+import { createOrderRecord, queueOrderWrite } from '../features/order-notes/useOrders.js'
 
 function getLineId(line) {
   return line.id ?? line.item.id
@@ -9,8 +12,9 @@ function getLineId(line) {
 // CartProvider owns the cart and the orders, and shares them with every component below it.
 // No more passing cart props through Header, pages and lists (prop drilling).
 export function CartProvider({ children }) {
+  const { user } = useAuth()
   const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
+  const [orderError, setOrderError] = useState('')
 
   //favourites feature
   const [favourite, setFavourite] = useLocalStorage('campuseats-fav', [])
@@ -44,20 +48,15 @@ export function CartProvider({ children }) {
   }
 
   function placeOrder(details) {
-    const lines = cart.map((line) => ({
-      ...line,
-      note: (line.note ?? '').trim(),
-    }))
-    const order = {
-      id: `ord-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      ...details,
-      lines,
-      total: lines.reduce((sum, line) => sum + line.item.price * line.qty, 0),
+    setOrderError('')
+    if (!user) {
+      setOrderError('Sign in required to place an order.')
+      return null
     }
-    setOrders((prev) => [order, ...prev])
+    const orderRecord = createOrderRecord({ user, details, lines: cart })
+    queueOrderWrite(orderRecord, setOrderError)
     setCart([])
-    return order
+    return orderRecord
   }
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
@@ -65,9 +64,9 @@ export function CartProvider({ children }) {
 
   const value = {
     cart,
-    orders,
     count,
     total,
+    orderError,
     addToCart,
     changeQty,
     removeFromCart,
